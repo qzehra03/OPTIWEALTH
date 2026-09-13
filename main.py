@@ -245,6 +245,19 @@ async def login_user(
 
 
 @app.get(
+    "/api/v1/auth/check-email",
+    tags=["Auth"],
+)
+async def check_email_exists(
+    email: str = Query(..., description="Email to check"),
+    db: AsyncSession = Depends(get_db),
+) -> Dict[str, bool]:
+    result = await db.execute(select(UserModel).where(UserModel.email == email))
+    user = result.scalar_one_or_none()
+    return {"exists": user is not None}
+
+
+@app.get(
     "/api/v1/auth/me",
     response_model=UserResponse,
     tags=["Auth"],

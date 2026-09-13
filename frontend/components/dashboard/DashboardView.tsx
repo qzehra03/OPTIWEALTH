@@ -367,7 +367,7 @@ export function DashboardView() {
                 variant="outline"
                 size="sm"
                 onClick={() => setIsGlossaryOpen(true)}
-                className="flex items-center gap-1.5 h-8 text-[15px] font-playful font-medium tracking-wide border-luxe-copper/40 bg-card hover:bg-muted text-foreground transition-colors"
+                className="flex items-center gap-1.5 h-8 rounded-2xl text-[15px] font-playful font-medium tracking-wide border-luxe-copper/40 bg-card hover:bg-muted text-foreground transition-colors"
               >
                 <BookOpen className="h-3.5 w-3.5 text-luxe-copper animate-pulse" />
                 Glossary
@@ -377,7 +377,7 @@ export function DashboardView() {
                 size="sm"
                 onClick={loadDashboardData}
                 disabled={loading}
-                className="flex items-center gap-1.5 h-8 text-[15px] font-playful font-medium tracking-wide border-luxe-copper/30 dark:border-luxe-copper/20 bg-card hover:bg-accent text-foreground transition-colors"
+                className="flex items-center gap-1.5 h-8 rounded-2xl text-[15px] font-playful font-medium tracking-wide border-luxe-copper/30 dark:border-luxe-copper/20 bg-card hover:bg-accent text-foreground transition-colors"
               >
                 <RefreshCw className={`h-3 w-3 ${loading ? "animate-spin" : ""}`} />
                 Sync Data
@@ -387,7 +387,7 @@ export function DashboardView() {
               <div className="relative">
                 <button
                   onClick={() => setIsProfileOpen(!isProfileOpen)}
-                  className="flex items-center gap-2 h-8 px-2.5 rounded-lg border border-luxe-copper/30 dark:border-luxe-copper/20 bg-card hover:bg-accent transition-colors text-[15px] font-playful font-medium tracking-wide text-foreground outline-none font-sans"
+                  className="flex items-center gap-2 h-8 px-2.5 rounded-2xl border border-luxe-copper/30 dark:border-luxe-copper/20 bg-card hover:bg-accent transition-colors text-[15px] font-playful font-medium tracking-wide text-foreground outline-none font-sans"
                 >
                   <div className="h-5.5 w-5.5 rounded-full bg-accent flex items-center justify-center text-accent-foreground font-bold text-[10px] shrink-0 font-sans">
                     SR
@@ -491,10 +491,10 @@ export function DashboardView() {
 
                     {/* Gauge + metric cards and Daily Allowance widget side-by-side */}
                     <div className="grid grid-cols-12 gap-6 w-full items-start">
-                      <div className="col-span-12 lg:col-span-5">
+                      <div className="col-span-12 lg:col-span-8">
                         <HealthScore data={healthScore} />
                       </div>
-                      <div className="col-span-12 lg:col-span-7">
+                      <div className="col-span-12 lg:col-span-4">
                         <DailyCashLimitWidget />
                       </div>
                     </div>

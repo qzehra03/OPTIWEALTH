@@ -9,7 +9,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-foreground hover:bg-accent hover:text-accent-foreground transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-ring shrink-0"
+      className="relative flex h-8 w-8 items-center justify-center rounded-2xl border border-border bg-card text-foreground hover:bg-accent hover:text-accent-foreground transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-ring shrink-0"
       aria-label="Toggle theme"
     >
       <div className="relative h-4 w-4">

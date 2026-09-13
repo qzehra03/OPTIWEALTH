@@ -33,6 +33,7 @@ import {
 import type { ZodError } from "zod";
 import { cn } from "@/lib/utils";
 import { PremiumOptiWealthLogo } from "@/components/layout/PremiumOptiWealthLogo";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { OnboardingAnimationPane } from "@/components/onboard/OnboardingAnimationPane";
 
 const INITIAL_FORM: OnboardingFormData = {
@@ -203,7 +204,10 @@ export function OnboardingWizard() {
   };
 
   const loadSandbox = () => {
-    setForm(SANDBOX_PROFILE);
+    setForm({
+      ...SANDBOX_PROFILE,
+      email: `sandbox.reviewer+${Date.now()}@optiwealth.app`
+    });
     setErrors({});
     setSubmitError(null);
     setSandboxLoaded(true);
@@ -270,11 +274,14 @@ export function OnboardingWizard() {
       </div>
 
       {/* Brand Logo in the top left corner */}
-      <div className="absolute top-4 left-4 md:top-6 md:left-8 z-20 flex items-center gap-2.5 select-none pointer-events-auto">
-        <PremiumOptiWealthLogo className="h-7 w-7 text-primary shrink-0" />
-        <span className="font-header font-bold text-xl tracking-tight text-foreground">
-          OptiWealth
-        </span>
+      <div className="absolute top-4 left-4 md:top-6 md:left-8 z-20 flex items-center gap-4 select-none pointer-events-auto">
+        <div className="flex items-center gap-2.5">
+          <PremiumOptiWealthLogo className="h-7 w-7 text-primary shrink-0" />
+          <span className="font-header font-bold text-xl tracking-tight text-foreground">
+            OptiWealth
+          </span>
+        </div>
+        <ThemeToggle />
       </div>
 
       {/* Top right control panel */}

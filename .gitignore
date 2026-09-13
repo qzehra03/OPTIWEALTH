@@ -19,3 +19,7 @@ frontend/out/
 frontend/build/
 frontend/.env*.local
 frontend/*.tsbuildinfo
+
+# VS Code Workspace
+*.code-workspace
+

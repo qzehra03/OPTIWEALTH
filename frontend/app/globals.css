@@ -8,6 +8,14 @@
   }
   
   :root {
+    /* Typography (loaded via Google Fonts link in layout.tsx) */
+    --font-inter: "Inter", "Segoe UI", Roboto, sans-serif;
+    --font-fraunces: "Fraunces", Georgia, serif;
+    --font-playful: "Montserrat", sans-serif;
+    --font-script: "Great Vibes", cursive;
+    --font-landing-sans: "Inter", "Segoe UI", Roboto, sans-serif;
+    --font-landing-header: "Fraunces", Georgia, serif;
+
     /* Backgrounds */
     --background: 79 26% 71%; /* #BCC8A1 (Lighter Sage Green) */
     --card: 71 38% 82%; /* #DDE3C1 (Light Cream/Ivory Green) */

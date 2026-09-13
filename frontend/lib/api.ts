@@ -78,6 +78,10 @@ export async function fetchCurrentUser(token: string): Promise<UserResponse> {
   return apiFetch<UserResponse>("/api/v1/auth/me", { method: "GET" }, token);
 }
 
+export async function checkEmail(email: string): Promise<{ exists: boolean }> {
+  return apiFetch<{ exists: boolean }>(`/api/v1/auth/check-email?email=${encodeURIComponent(email)}`, { method: "GET" });
+}
+
 export async function fetchHealthScore(
   userId: number
 ): Promise<HealthScoreResponse> {
