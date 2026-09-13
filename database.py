@@ -1,6 +1,6 @@
 import os
 from collections.abc import AsyncGenerator
-from sqlalchemy import inspect, text
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -52,17 +52,26 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
 
 
 async def _migrate_users_password_hash(conn) -> None:
-    def _check_and_add(sync_conn):
-        inspector = inspect(sync_conn)
-        if "users" not in inspector.get_table_names():
-            return
-        columns = {col["name"] for col in inspector.get_columns("users")}
-        if "password_hash" not in columns:
-            sync_conn.execute(
-                text("ALTER TABLE users ADD COLUMN password_hash VARCHAR(255)")
-            )
+    """Idempotently ensure the `password_hash` column exists on `users`.
 
-    await conn.run_sync(_check_and_add)
+    The previous implementation inspected the table, then conditionally ran
+    ALTER TABLE from Python (check-then-act). That is not atomic: if two app
+    instances/workers call init_db() at the same time on startup, both can
+    see "column missing" before either one adds it, and the loser crashes
+    with "column already exists".
+
+    `ADD COLUMN IF NOT EXISTS` moves the same check into a single statement
+    that PostgreSQL evaluates under the ACCESS EXCLUSIVE lock it already
+    takes for any ALTER TABLE. Concurrent callers simply queue on that lock
+    instead of racing each other, and a caller that loses the queue sees a
+    no-op instead of an error.
+    """
+    await conn.execute(
+        text(
+            "ALTER TABLE IF EXISTS users "
+            "ADD COLUMN IF NOT EXISTS password_hash VARCHAR(255)"
+        )
+    )
 
 
 async def init_db() -> None:

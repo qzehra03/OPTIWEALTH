@@ -268,6 +268,20 @@ async def get_current_user_profile(
     return UserResponse.model_validate(current_user)
 
 
+def _require_self(current_user: UserModel, user_id: int) -> None:
+    """Enforce that the authenticated caller may only act on their own record.
+
+    Deliberately returns 403 (never a 404 that would confirm/deny whether
+    `user_id` exists) and never queries another user's row at all — the
+    caller's own already-loaded `current_user` is the only data used.
+    """
+    if current_user.id != user_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not authorized to access this user's data.",
+        )
+
+
 @app.get(
     "/api/v1/analytics/health-score/{user_id}",
     response_model=HealthScoreResponse,
@@ -275,16 +289,11 @@ async def get_current_user_profile(
 )
 async def get_financial_health_score(
     user_id: int,
-    db: AsyncSession = Depends(get_db),
+    current_user: UserModel = Depends(get_current_user),
 ) -> HealthScoreResponse:
-    user = await _get_user_with_relations(db, user_id)
-    if user is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"User with id {user_id} not found.",
-        )
+    _require_self(current_user, user_id)
 
-    result = AnalyticsService.compute_health_score(user)
+    result = AnalyticsService.compute_health_score(current_user)
     return HealthScoreResponse(**result)
 
 
@@ -294,16 +303,11 @@ async def get_financial_health_score(
 )
 async def get_user_tax_summary(
     user_id: int,
-    db: AsyncSession = Depends(get_db),
+    current_user: UserModel = Depends(get_current_user),
 ) -> Dict[str, Any]:
-    user = await _get_user_with_relations(db, user_id)
-    if user is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"User with id {user_id} not found.",
-        )
+    _require_self(current_user, user_id)
 
-    return TaxEngine.compute_tax(user.annual_gross_income)
+    return TaxEngine.compute_tax(current_user.annual_gross_income)
 
 
 @app.get(
@@ -317,16 +321,11 @@ async def optimize_user_debts(
         default="avalanche",
         description="Debt payoff strategy: snowball (smallest balance first) or avalanche (highest rate first).",
     ),
-    db: AsyncSession = Depends(get_db),
+    current_user: UserModel = Depends(get_current_user),
 ) -> DebtOptimizationResponse:
-    user = await _get_user_with_relations(db, user_id)
-    if user is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"User with id {user_id} not found.",
-        )
+    _require_self(current_user, user_id)
 
-    if not user.debts:
+    if not current_user.debts:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="User has no debts to optimize.",
@@ -334,7 +333,7 @@ async def optimize_user_debts(
 
     try:
         optimization = DebtOptimizerEngine.optimize(
-            _debts_to_engine_payload(user.debts),
+            _debts_to_engine_payload(current_user.debts),
             strategy=strategy,
         )
     except ValueError as exc:
