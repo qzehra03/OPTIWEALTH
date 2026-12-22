@@ -68,16 +68,16 @@ export default function SecurityChain() {
         
         <div className="grid md:grid-cols-3 gap-8 text-left mt-16">
           <div className="p-6 border-l-2 border-[#D4AF37] bg-[#102C21]/50">
-            <h4 className="font-bold text-white mb-2 uppercase">Bank-Level Encryption</h4>
-            <p className="text-gray-400 text-sm font-mono">Your data is protected by AES-256 encryption at rest and in transit.</p>
+            <h4 className="font-bold text-white mb-2 uppercase">Hashed Passwords</h4>
+            <p className="text-gray-400 text-sm font-mono">Passwords are hashed with bcrypt before they are stored.</p>
           </div>
           <div className="p-6 border-l-2 border-[#D4AF37] bg-[#102C21]/50">
             <h4 className="font-bold text-white mb-2 uppercase">Non-Custodial Architecture</h4>
             <p className="text-gray-400 text-sm font-mono">OptiWealth analyzes and advises, but never holds or moves your funds without explicit authorization.</p>
           </div>
           <div className="p-6 border-l-2 border-[#D4AF37] bg-[#102C21]/50">
-            <h4 className="font-bold text-white mb-2 uppercase">Zero-Knowledge Privacy</h4>
-            <p className="text-gray-400 text-sm font-mono">Your financial profiles are strictly confidential, containerized, and secure.</p>
+            <h4 className="font-bold text-white mb-2 uppercase">Private by Account</h4>
+            <p className="text-gray-400 text-sm font-mono">Saved scores, tax and debt results need your sign-in token.</p>
           </div>
         </div>
       </div>

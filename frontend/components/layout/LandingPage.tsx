@@ -56,27 +56,27 @@ if (typeof window !== "undefined") {
 const PILLARS = [
   {
     icon: "⚡",
-    title: "Agentic Tax Engine",
+    title: "Tax Engine",
     description:
-      "Scans multi-asset portfolios for real-time tax-loss harvesting and optimal tax allocation. Automated. Unbiased. Always on.",
+      "Calculates your new-regime income tax slab by slab, including the Section 87A rebate, marginal relief and cess.",
   },
   {
     icon: "🧠",
     title: "Behavioral Rule Engine",
     description:
-      "Analyzes spending, saving, and investing patterns to flag cognitive biases and emotional over-reactions before they cost you.",
+      "Puts big discretionary purchases on a 30-day cooling-off list, so you decide with a clear head.",
   },
   {
     icon: "🏛️",
-    title: "Unified Wealth Architecture",
+    title: "Financial Health Score",
     description:
-      "Building a single command center for all your assets across accounts, brokerages, and tax wrappers — connected, optimized, governed.",
+      "Scores savings rate, emergency fund, debt load and spending out of 100, and shows how each part contributes.",
   },
   {
     icon: "🔮",
-    title: "Predictive Scenario Engine",
+    title: "Debt & Affordability Checks",
     description:
-      "Monte Carlo probability simulations run across your portfolio to surface risk-weighted outcomes—so every decision is made from data, not instinct.",
+      "Orders your debts by avalanche or snowball, and tests a car purchase against the 20/4/10 rule.",
   },
 ];
 
@@ -266,14 +266,14 @@ export function LandingPage() {
                   className="text-2xl md:text-4xl font-serif font-medium leading-tight tracking-tight uppercase"
                   style={{ color: headingColor }}
                 >
-                  MAXIMIZE NET RETURNS.{" "}
-                  <span className="text-[#D4AF37]">MINIMIZE TAX DRAG,</span>{" "}
-                  AUTOMATICALLY.
+                  KNOW YOUR NUMBERS.{" "}
+                  <span className="text-[#D4AF37]">DECIDE WITH RULES,</span>{" "}
+                  NOT IMPULSE.
                 </h1>
 
                 <p className="text-base max-w-2xl mx-auto leading-relaxed mt-4" style={{ color: subColor }}>
-                  OptiWealth combines agentic AI-driven tax optimizations with behavioral
-                  finance engines to safeguard and grow your wealth—automatically, on the rails.
+                  OptiWealth combines a transparent tax calculator with rules-based checks
+                  on debt, savings and big purchases, so you can see how every number is reached.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 items-center justify-center pt-2">
@@ -422,8 +422,8 @@ export function LandingPage() {
               </p>
               <GoldRibbonSeparator />
               <p className="text-sm max-w-xl mx-auto" style={{ color: subColor }}>
-                Each layer runs autonomously, executes decisions on your behalf, and
-                communicates with the others—24/7, without friction.
+                Each tool uses a published rule of thumb or tax slab. OptiWealth
+                shows the result; the decision stays with you.
               </p>
             </div>
 
@@ -514,13 +514,13 @@ export function LandingPage() {
                 {
                   icon: "✦",
                   title: "Rules-Based.\nBias-Free.",
-                  body: "Every decision OptiWealth makes is governed by strict mathematical models: the same frameworks employed by quant funds, hedge desks, and endowments — now available to you.",
+                  body: "Every decision OptiWealth makes is governed by strict mathematical models: well-known personal finance frameworks, applied the same way every time.",
                   delay: "2s",
                 },
                 {
                   icon: "✦",
                   title: "Transparent\nby Design.",
-                  body: "Non-custodial. Zero-knowledge. Fully auditable. We will never hold your funds or obscure our logic. You see everything. You control everything.",
+                  body: "Non-custodial. Rules you can inspect. We never hold your funds or obscure our logic. You see everything. You control everything.",
                   delay: "4s",
                 },
               ].map((card) => (
@@ -623,8 +623,8 @@ export function LandingPage() {
               style={{ color: isDark ? "#3A5E47" : "#5A7A62" }}
             >
               {[
-                { label: "Technology", links: ["AI Engine", "Infrastructure", "API Docs", "Open Source"] },
-                { label: "Security", links: ["AES-256", "Non-Custodial", "Zero-Knowledge", "Audits"] },
+                { label: "Technology", links: ["Rules Engine", "Infrastructure", "API Docs", "Open Source"] },
+                { label: "Security", links: ["Hashed Passwords", "Non-Custodial", "Token Auth"] },
                 { label: "Protocols", links: ["50/30/20", "4% Rule", "Rule of 72", "EMI Limits"] },
                 { label: "Disclaimers", links: ["Risk Notice", "Simulation Only", "Not Financial Advice", "Regulatory"] },
                 { label: "Company", links: ["About", "Careers", "Privacy Charter", "Terms"] },
