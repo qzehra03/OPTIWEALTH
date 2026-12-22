@@ -34,10 +34,9 @@ class AnalyticsService:
         return AnalyticsService._clamp_score((months_covered / 6.0) * 100)
 
     @staticmethod
-    def _score_dti(monthly_income: float, debts: List[Any]) -> float:
+    def _score_dti(monthly_income: float, total_debt_payments: float) -> float:
         if monthly_income <= 0:
             return 0.0
-        total_debt_payments = sum(debt.minimum_payment for debt in debts)
         dti_ratio = (total_debt_payments / monthly_income) * 100
         # DTI <= 20% -> 100, DTI >= 50% -> 0
         if dti_ratio <= 20:
@@ -72,10 +71,15 @@ class AnalyticsService:
 
     @classmethod
     def compute_health_score(cls, user: UserModel) -> Dict[str, Any]:
-        savings_score = cls._score_savings_rate(user.monthly_income, user.monthly_expenses)
-        emergency_score = cls._score_emergency_fund(user.emergency_fund_balance, user.monthly_expenses)
-        dti_score = cls._score_dti(user.monthly_income, user.debts)
-        spending_score = cls._score_spending_discipline(user.monthly_income, user.monthly_expenses)
+        income = float(user.monthly_income)
+        expenses = float(user.monthly_expenses)
+        emergency_fund = float(user.emergency_fund_balance)
+        total_debt_payments = float(sum(debt.minimum_payment for debt in user.debts))
+
+        savings_score = cls._score_savings_rate(income, expenses)
+        emergency_score = cls._score_emergency_fund(emergency_fund, expenses)
+        dti_score = cls._score_dti(income, total_debt_payments)
+        spending_score = cls._score_spending_discipline(income, expenses)
 
         health_score = (
             savings_score * cls.WEIGHTS["savings_rate"]
@@ -84,15 +88,14 @@ class AnalyticsService:
             + spending_score * cls.WEIGHTS["spending_discipline"]
         )
 
-        total_debt_payments = sum(debt.minimum_payment for debt in user.debts)
         savings_rate = (
-            ((user.monthly_income - user.monthly_expenses) / user.monthly_income) * 100
-            if user.monthly_income > 0
+            ((income - expenses) / income) * 100
+            if income > 0
             else 0.0
         )
-        dti_ratio = (total_debt_payments / user.monthly_income) * 100 if user.monthly_income > 0 else 0.0
+        dti_ratio = (total_debt_payments / income) * 100 if income > 0 else 0.0
         emergency_months = (
-            user.emergency_fund_balance / user.monthly_expenses if user.monthly_expenses > 0 else 0.0
+            emergency_fund / expenses if expenses > 0 else 0.0
         )
 
         return {
@@ -110,7 +113,7 @@ class AnalyticsService:
                 "emergency_fund_months": round(emergency_months, 2),
                 "dti_percent": round(dti_ratio, 2),
                 "expense_ratio_percent": round(
-                    (user.monthly_expenses / user.monthly_income) * 100 if user.monthly_income > 0 else 0.0,
+                    (expenses / income) * 100 if income > 0 else 0.0,
                     2,
                 ),
                 "weights": cls.WEIGHTS,

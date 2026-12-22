@@ -10,9 +10,10 @@ import type {
   UserOnboardingRequest,
   UserResponse,
 } from "@/lib/types";
+import { getStoredToken } from "@/lib/auth";
 
 const API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8001";
+  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000";
 
 async function parseError(response: Response): Promise<ApiError> {
   let details: unknown;
@@ -86,7 +87,9 @@ export async function fetchHealthScore(
   userId: number
 ): Promise<HealthScoreResponse> {
   return apiFetch<HealthScoreResponse>(
-    `/api/v1/analytics/health-score/${userId}`
+    `/api/v1/analytics/health-score/${userId}`,
+    { method: "GET" },
+    getStoredToken()
   );
 }
 
@@ -95,7 +98,9 @@ export async function fetchDebtOptimization(
   strategy: "snowball" | "avalanche" = "avalanche"
 ): Promise<DebtOptimizationResponse> {
   return apiFetch<DebtOptimizationResponse>(
-    `/api/v1/optimize/debts/${userId}?strategy=${strategy}`
+    `/api/v1/optimize/debts/${userId}?strategy=${strategy}`,
+    { method: "GET" },
+    getStoredToken()
   );
 }
 
@@ -115,7 +120,9 @@ export async function fetchTaxSummary(
   userId: number
 ): Promise<any> {
   return apiFetch<any>(
-    `/api/v1/analytics/tax/${userId}`
+    `/api/v1/analytics/tax/${userId}`,
+    { method: "GET" },
+    getStoredToken()
   );
 }
 

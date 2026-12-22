@@ -266,7 +266,7 @@ export function StrategyOptimizer({ user, defaultTab = "debts", hideTabs = false
                       </tr>
                     ))}
                     <tr className="bg-luxe-forest/40 font-bold text-sm border-t border-luxe-copper/20">
-                      <td className="p-3 text-foreground font-header" colSpan={3}>Total Net Tax (Before Health & Edu Cess)</td>
+                      <td className="p-3 text-foreground font-header" colSpan={3}>Total Net Tax (Including 4% Health & Edu Cess)</td>
                       <td className="p-3 text-right text-foreground font-sans">{formatCurrency(taxData.final_tax)}</td>
                     </tr>
                   </tbody>
