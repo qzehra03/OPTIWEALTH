@@ -100,8 +100,8 @@ export function SecurityChain() {
           {[
             {
               icon: "🔐",
-              title: "AES-256 Encryption",
-              desc: "Institutional-grade encryption for every data atom at rest and in transit. Identical to global banking infrastructure.",
+              title: "Hashed Passwords",
+              desc: "Passwords are hashed with bcrypt before they are stored. The original is never saved.",
             },
             {
               icon: "🏛️",
@@ -110,8 +110,8 @@ export function SecurityChain() {
             },
             {
               icon: "🫥",
-              title: "Zero-Knowledge Privacy",
-              desc: "Mathematical proofs verify computation without revealing underlying data. Your financial profile is yours, only.",
+              title: "Private by Account",
+              desc: "Saved scores, tax and debt results need your sign-in token, and the API refuses requests for another user.",
             },
           ].map((item) => (
             <div
